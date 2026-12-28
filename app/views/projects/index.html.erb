@@ -1,0 +1,10 @@
+<h1>Tags</h1>
+<p><%= link_to "New tag", new_project_path %></p>
+<ul>
+  <% @projects.each do |project| %>
+    <li>
+      <% if project.image? %><%= image_tag project.image.url, :alt => "", :width => 24 %><% end %>
+      <%= link_to project.name, project %> (<%= project.work_sessions.map(&:minutes).sum %> min)
+    </li>
+  <% end %>
+</ul>

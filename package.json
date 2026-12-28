@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Browser tests only. The app itself does not use npm.",
+  "scripts": { "test": "node --test test/javascript/" },
+  "devDependencies": { "jsdom": "22.1.0" }
+}

@@ -1,0 +1,16 @@
+{
+  "enabledPlugins": {
+    "rails-upgrade@ombulabs-ai": true,
+    "dual-boot@ombulabs-ai": true,
+    "rails-load-defaults@ombulabs-ai": true,
+    "upgrade-cleanup@ombulabs-ai": true
+  },
+  "extraKnownMarketplaces": {
+    "ombulabs-ai": {
+      "source": {
+        "source": "github",
+        "repo": "ombulabs/claude-skills"
+      }
+    }
+  }
+}

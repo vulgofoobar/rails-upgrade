@@ -1,0 +1,11 @@
+<% latest.group_by { |session| session.started_at.to_date }.each do |day, sessions| %>
+  <h3><%= day.strftime("%d-%m-%Y") %></h3>
+  <ul>
+    <% sessions.each do |session| %>
+      <li>
+        <%= session.started_at.strftime("%H:%M") %> -
+        <%= render :partial => "pomodoro_sessions/details", :object => session %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

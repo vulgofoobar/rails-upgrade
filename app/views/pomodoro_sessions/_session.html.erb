@@ -1,0 +1,4 @@
+<li>
+  <%= session.started_at.strftime("%Y-%m-%d %H:%M") %> -
+  <%= render :partial => "pomodoro_sessions/details", :object => session %>
+</li>

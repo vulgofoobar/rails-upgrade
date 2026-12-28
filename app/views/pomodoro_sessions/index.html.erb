@@ -1,0 +1,9 @@
+<h1>History</h1>
+<p><%= link_to "Export CSV", pomodoro_sessions_path(:format => :csv) %></p>
+<ul>
+  <% @sessions.each do |session| %>
+    <% cache [session, session.project] do %>
+      <%= render :partial => "session", :object => session %>
+    <% end %>
+  <% end %>
+</ul>

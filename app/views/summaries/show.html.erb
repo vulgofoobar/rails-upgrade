@@ -1,0 +1,11 @@
+<h1>Summary</h1>
+<table>
+  <tr><th>Day</th><th>Sessions</th><th>Focus minutes</th></tr>
+  <% @summaries.each do |summary| %>
+    <tr><td><%= summary.day %></td><td><%= summary.sessions_count %></td><td><%= summary.work_minutes %></td></tr>
+  <% end %>
+</table>
+<h2>All time by tag</h2>
+<ul>
+  <% @minutes_by_tag.each do |name, minutes| %><li><%= name %>: <%= minutes %> min</li><% end %>
+</ul>

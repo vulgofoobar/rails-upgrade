@@ -1,0 +1,38 @@
+<h1>Timer</h1>
+<p id="clock" role="timer"><%= "%02d:00" % @setting.work_minutes %></p>
+
+<% if @projects.empty? %>
+  <p><%= link_to "Create a tag", new_project_path %> to start your first session.</p>
+<% else %>
+  <%= form_for PomodoroSession.new, :remote => true do |f| %>
+    <fieldset id="modes">
+      <legend>Session type</legend>
+      <% [["Work", "work", @setting.work_minutes],
+          ["Short break", "break", @setting.short_break_minutes],
+          ["Long break", "break", @setting.long_break_minutes]].each_with_index do |(label, kind, minutes), index| %>
+        <label>
+          <%= radio_button_tag :mode, label, index == 0, :id => nil, :autocomplete => "off",
+                               "data-kind" => kind, "data-minutes" => minutes %>
+          <%= label %> (<%= minutes %> min)
+        </label>
+      <% end %>
+    </fieldset>
+    <div id="work_fields">
+      <p><%= f.label :project_id, "Tag" %>
+         <%= f.collection_select :project_id, @projects, :id, :name, { :prompt => "Choose a tag" }, :required => true %></p>
+      <%# Without :size, Rails makes the field as wide as :maxlength. %>
+      <p><%= f.label :description, "Description (optional)" %>
+         <%= f.text_field :description, :maxlength => 255, :size => 40 %></p>
+    </div>
+    <%= f.hidden_field :kind, :value => "work" %>
+    <%= f.hidden_field :minutes, :value => @setting.work_minutes %>
+    <button type="submit" id="start" autocomplete="off">Start</button>
+    <button type="button" id="stop" autocomplete="off" disabled="disabled">Stop</button>
+  <% end %>
+  <p id="timer_error" class="alert" role="alert"></p>
+<% end %>
+
+<h2>Latest sessions</h2>
+<div id="sessions">
+  <%= render :partial => "pomodoro_sessions/latest", :object => @sessions %>
+</div>

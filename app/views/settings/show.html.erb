@@ -1,0 +1,11 @@
+<h1>Settings</h1>
+<%= form_for @setting, :url => settings_path, :html => { :method => :put } do |f| %>
+  <% if @setting.errors.any? %>
+    <p class="alert" role="alert"><%= @setting.errors.full_messages.to_sentence %></p>
+  <% end %>
+  <% { :work_minutes => "Work", :short_break_minutes => "Short break", :long_break_minutes => "Long break" }.each do |field, label| %>
+    <p><%= f.label field, "#{label} (minutes)" %>
+       <%= f.number_field field, :in => 1..PomodoroSession::MINUTES[:less_than_or_equal_to], :required => true %></p>
+  <% end %>
+  <%= f.submit "Save" %>
+<% end %>
