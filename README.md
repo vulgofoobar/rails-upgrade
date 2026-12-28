@@ -1,6 +1,6 @@
 # Pomodoro: a Rails upgrade study
 
-> [!tip] Rails n Ruby versions
+> [!IMPORTANT]
 > This branch: Rails 3.2.22.5, Ruby 1.9.3-p551 (starting point).
 
 A small pomodoro timer, written the way a Rails 3.2 app was, to be upgraded one
